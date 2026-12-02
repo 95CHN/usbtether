@@ -10,6 +10,7 @@ public final class Prefs {
     private static final String K_AUTO = "auto_enable";
     private static final String K_KEEP = "keep_alive";
     private static final String K_LAST_OK = "last_ok";
+    private static final String K_THEME = "theme_mode";
 
     private static SharedPreferences sp;
 
@@ -39,6 +40,15 @@ public final class Prefs {
 
     public static void setKeepAlive(boolean v) {
         sp().edit().putBoolean(K_KEEP, v).apply();
+    }
+
+    /** 深色模式：0=跟随系统 1=深色 2=浅色 */
+    public static int themeMode() {
+        return sp().getInt(K_THEME, 0);
+    }
+
+    public static void setThemeMode(int v) {
+        sp().edit().putInt(K_THEME, v).apply();
     }
 
     /** 最近一次成功开启的时间戳（用于磁贴/通知展示）。 */

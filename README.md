@@ -4,18 +4,18 @@
 单位宿舍没有宽带？手机插上电脑，自动把手机的移动网络共享给电脑，电脑即上网。
 
 - **Miuix 原生 UI**：Jetpack Compose + [Miuix](https://github.com/compose-miuix-ui/miuix) 0.9.4（小米开源设计系统）
-- 排版参考 [LSPosed/LSPrivilege](https://github.com/LSPosed/LSPrivilege)：TopAppBar + 状态卡 + 信息卡 + `SwitchPreference`/`ArrowPreference` 设置卡 + 日志卡 + 底部主按钮
-- **底部 NavigationBar 双 Tab**：主页（状态卡 / 设备属性 / 运行日志 / 底部开启按钮）与设置（自动开启 / 保活 / 诊断 / 电池白名单 / 自启动）
+- **底部 NavigationBar 三 Tab**：主页（状态卡 / 设备信息 / 日志 / 开启按钮）、设置（自动开启 / 保活 / 深色模式 / 诊断 / 电池 / 自启动 / 关于）、关于（渐变页 + 作者 / 链接 / 版本）
+- **深色模式**：跟随系统 / 深色 / 浅色 三选项，即时生效并同步状态栏图标
 - 自动跟随深/浅色，HyperOS 风格自适应图标（含单色主题图标）
 - 核心逻辑保留轻量 Java 实现（服务 / 磁贴 / root 命令引擎）
 
-| 主页（深色） | 设置（深色） |
-| --- | --- |
-| ![主页深色](docs/screenshots/主页-深色.png) | ![设置深色](docs/screenshots/设置-深色.png) |
+| 主页（深色） | 设置（深色） | 关于（深色） |
+| --- | --- | --- |
+| ![主页深色](docs/screenshots/主页-深色.png) | ![设置深色](docs/screenshots/设置-深色.png) | ![关于深色](docs/screenshots/关于-深色.png) |
 
-| 主页（浅色） | 设置（浅色） |
-| --- | --- |
-| ![主页浅色](docs/screenshots/主页-浅色.png) | ![设置浅色](docs/screenshots/设置-浅色.png) |
+| 主页（浅色） | 设置（浅色） | 关于（浅色） |
+| --- | --- | --- |
+| ![主页浅色](docs/screenshots/主页-浅色.png) | ![设置浅色](docs/screenshots/设置-浅色.png) | ![关于浅色](docs/screenshots/关于-浅色.png) |
 
 ![Toast](docs/screenshots/Toast提示.png)
 
@@ -26,16 +26,18 @@
 | 需求 | 实现 |
 | --- | --- |
 | 插上电脑自动开启 USB 网络共享 | 前台服务动态注册 `USB_STATE` sticky 广播，`connected && configured` 即触发开启 |
-| MIUIX 外观 / 原生 Miuix UI | Compose + Miuix 组件：`TopAppBar` / `Card` / `SwitchPreference` / `ArrowPreference` / `TextButton` |
+| MIUIX 外观 / 原生 Miuix UI | Compose + Miuix 组件：`TopAppBar` / `Card` / `NavigationBar` / `SwitchPreference` / `ArrowPreference` / `OverlaySpinnerPreference` / `BasicComponent` |
+| 开启按钮首屏可见 | 主页 Tab 只放状态卡 / 设备信息 / 日志 / 底部开启按钮，无需滚动即可点击 |
+| 设置项独立 Tab | 自动开启 / 后台保活 / 深色模式 / 诊断 / 电池白名单 / 自启动 / 关于 |
+| 深色模式三选项 | `OverlaySpinnerPreference`：跟随系统 / 深色 / 浅色，实时切换并同步状态栏/导航栏图标颜色 |
+| 关于页（渐变） | 紫色渐变背景 + 渐变应用图标 + 名称/版本 + 作者（95CHN / Deepseek-4.1 flash）+ `BasicComponent` 链接（GitHub 仓库 / GitHub 主页 / B 站）+ 版本信息，点击跳转浏览器 |
 | 控制中心磁贴：点击开启 | `TileService.onClick` 拉起前台服务执行开启；状态实时同步 |
 | 磁贴长按进入应用 | 声明 `QS_TILE_PREFERENCES` intent-filter（标准 Android 机制；MIUI 默认长按进入编辑模式，见限制说明） |
 | 常驻通知点击回首页 | `PendingIntent` → `MainActivity` |
 | 轻量化 / 后台保活 | 核心逻辑轻量 Java；前台服务 `specialUse` + 电池白名单；`START_STICKY` |
 | 检测插线自动开启 | 事件驱动（非轮询）：`USB_STATE` 广播 + 注册时 sticky 立即取当前状态 |
 | 被杀/失败后手动兜底 | 按钮、磁贴、诊断均可重新触发；失败 Toast + 日志 |
-| 底部 NavigationBar | Miuix `NavigationBar` 双 Tab：**主页**（状态/设备/日志/开启按钮，主按钮首屏可见）、**设置**（自动开启/保活/诊断/电池白名单/自启动） |
 | 底部日志框 | 200 条环形日志，级别着色，命令/错误/耗时完整展示 |
-| 失败可见 | Toast 提示 + 日志详情 + 「诊断信息」采集完整系统状态 |
 | 图标贴合 HyperOS | 蓝渐变 + 高光 + 白色 USB 符号 + 数据流线，含 monochrome 单色层 |
 
 ## 技术栈
@@ -68,6 +70,10 @@
 - **共享状态**：root 执行 `ip -4 -br addr show rndis0`，有 IPv4 即生效。
 - 只在「插拔事件 / 用户点击 / 打开界面 / 下拉控制中心」时检测，无定时器。
 
+### 主题切换
+`Prefs.themeMode`（0=跟随系统 / 1=深色 / 2=浅色）→ `MiuixTheme(darkColorScheme()/lightColorScheme())`
+即时重组；`SideEffect` 中同步 `WindowInsetsController` 系统栏图标明暗，保证任意主题下状态栏可读。
+
 ## 项目结构
 
 ```
@@ -77,7 +83,7 @@ usbtether/
 ├── gradle.properties          # 含本机代理配置
 ├── AndroidManifest.xml
 ├── src/com/usbtether/pro/
-│   ├── MainActivity.kt        # Miuix Compose 主界面
+│   ├── MainActivity.kt        # Miuix Compose 界面（主页 / 设置 / 关于 三 Tab）
 │   ├── App.java               # Application 初始化
 │   ├── TetherService.java     # 前台服务：USB 监听 / 自动开启 / 通知
 │   ├── TetherTileService.java # 控制中心磁贴
@@ -86,7 +92,7 @@ usbtether/
 │   ├── TetherCli.java         # app_process 入口：反射调用 TetheringManager
 │   ├── UsbState.java          # USB / 共享状态缓存
 │   ├── LogStore.java          # 运行日志（环形 + 持久化）
-│   └── Prefs.java             # 轻量配置
+│   └── Prefs.java             # 轻量配置（含 theme_mode）
 ├── res/                       # 图标、values（Compose 主题由 Miuix 提供）
 ├── docs/                      # 截图、图标预览、测试教程
 ├── tools/render_icon.py       # 图标效果预览渲染脚本
@@ -101,7 +107,7 @@ usbtether/
 | --- | --- |
 | JDK | `C:\toolchain\jdk\jdk-17.0.21.1+2`（JDK 17） |
 | Gradle | `C:\toolchain\gradle\gradle-9.7.1` |
-| Android SDK | `C:\toolchain\sdk`（platform android-37、build-tools 由 AGP 自动安装） |
+| Android SDK | `C:\toolchain\sdk`（platform android-37 等由 AGP 自动安装） |
 | 代理 | `127.0.0.1:7897`（已写入 `gradle.properties`） |
 
 ```powershell
@@ -140,6 +146,10 @@ adb install -r build/outputs/apk/release/usbtether-release.apk
 
 ## 版本
 
+- **v1.3.0**：底部 NavigationBar 三 Tab（主页 / 设置 / 关于）；设置页新增「深色模式」三选项
+  （跟随系统 / 深色 / 浅色，即时生效并同步系统栏图标）；新增渐变「关于」页
+  （应用图标 + 名称/版本 + 作者 + GitHub/B 站链接，`BasicComponent` 可点击跳转）；修复强制主题下
+  状态卡与关于页的取色/状态栏对比度；启用 edge-to-edge 全屏渐变。
 - **v1.2.0**：底部 `NavigationBar` 双 Tab 重构 —— 主页只保留状态卡 / 设备属性 / 日志 / 底部开启按钮
   （主按钮不再需要滚动到底），设置项移入独立「设置」Tab。
 - **v1.1.0**：Miuix 原生 Compose UI 重构（TopAppBar / 状态卡 / 信息卡 / Preference 设置卡 / 日志卡 / 主按钮），
