@@ -1,6 +1,15 @@
-# 构建中间产物
+# Gradle / 构建产物
 /build/
+/app/build/
+.gradle/
+.kotlin/
 *.idsig
+
+# 本地配置（含 SDK 路径）
+local.properties
+
+# 第三方参考源码（临时克隆，不入库）
+/refs/
 
 # 签名密钥（含私钥，不入库）
 /sign/
@@ -8,5 +17,9 @@
 # 日志与临时文件
 *.log
 *.tmp
+miuix*.png
 .DS_Store
 Thumbs.db
+
+# APK 产物（通过 GitHub Release 分发）
+/usbtether-release.apk
