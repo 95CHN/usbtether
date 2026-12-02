@@ -32,10 +32,14 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -45,6 +49,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
@@ -53,6 +58,8 @@ import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.CardDefaults
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
+import top.yukonga.miuix.kmp.basic.NavigationBar
+import top.yukonga.miuix.kmp.basic.NavigationBarItem
 import top.yukonga.miuix.kmp.basic.Scaffold
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.basic.TextButton
@@ -321,6 +328,7 @@ class MainActivity : ComponentActivity() {
         onKeepAliveChange: (Boolean) -> Unit,
     ) {
         val scrollBehavior = MiuixScrollBehavior(rememberTopAppBarState())
+        var selectedTab by remember { mutableIntStateOf(0) }
         Scaffold(
             modifier = Modifier.fillMaxSize(),
             topBar = {
@@ -329,34 +337,62 @@ class MainActivity : ComponentActivity() {
                     scrollBehavior = scrollBehavior,
                 )
             },
-        ) { padding ->
-            LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .nestedScroll(scrollBehavior.nestedScrollConnection),
-                contentPadding = PaddingValues(
-                    start = 16.dp,
-                    end = 16.dp,
-                    top = padding.calculateTopPadding() + 8.dp,
-                    bottom = padding.calculateBottomPadding() + 20.dp,
-                ),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                item(key = "status") { StatusCard(snapshot, onRefresh) }
-                item(key = "info") { InfoCard(snapshot, rootState) }
-                item(key = "settings") {
-                    SettingsCard(
-                        autoEnable = autoEnable,
-                        keepAlive = keepAlive,
-                        onAutoEnableChange = onAutoEnableChange,
-                        onKeepAliveChange = onKeepAliveChange,
-                        onDiagnose = onDiagnose,
-                        onBattery = onBattery,
-                        onAutoStart = onAutoStart,
+            bottomBar = {
+                NavigationBar {
+                    NavigationBarItem(
+                        selected = selectedTab == 0,
+                        onClick = { selectedTab = 0 },
+                        icon = Icons.Rounded.Home,
+                        label = "主页",
+                    )
+                    NavigationBarItem(
+                        selected = selectedTab == 1,
+                        onClick = { selectedTab = 1 },
+                        icon = Icons.Rounded.Settings,
+                        label = "设置",
                     )
                 }
-                item(key = "logs") { LogCard(logs, onClearLog) }
-                item(key = "action") { EnableButton(busy, onEnable) }
+            },
+        ) { padding ->
+            val contentPadding = PaddingValues(
+                start = 16.dp,
+                end = 16.dp,
+                top = padding.calculateTopPadding() + 8.dp,
+                bottom = padding.calculateBottomPadding() + 12.dp,
+            )
+            if (selectedTab == 0) {
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .nestedScroll(scrollBehavior.nestedScrollConnection),
+                    contentPadding = contentPadding,
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    item(key = "status") { StatusCard(snapshot, onRefresh) }
+                    item(key = "info") { InfoCard(snapshot, rootState) }
+                    item(key = "logs") { LogCard(logs, 168.dp, onClearLog) }
+                    item(key = "action") { EnableButton(busy, onEnable) }
+                }
+            } else {
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .nestedScroll(scrollBehavior.nestedScrollConnection),
+                    contentPadding = contentPadding,
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    item(key = "settings") {
+                        SettingsCard(
+                            autoEnable = autoEnable,
+                            keepAlive = keepAlive,
+                            onAutoEnableChange = onAutoEnableChange,
+                            onKeepAliveChange = onKeepAliveChange,
+                            onDiagnose = onDiagnose,
+                            onBattery = onBattery,
+                            onAutoStart = onAutoStart,
+                        )
+                    }
+                }
             }
         }
     }
@@ -504,7 +540,7 @@ class MainActivity : ComponentActivity() {
     }
 
     @Composable
-    private fun LogCard(logs: List<LogStore.Entry>, onClear: () -> Unit) {
+    private fun LogCard(logs: List<LogStore.Entry>, height: Dp, onClear: () -> Unit) {
         Card(
             modifier = Modifier.fillMaxWidth(),
             insideMargin = PaddingValues(16.dp),
@@ -525,7 +561,7 @@ class MainActivity : ComponentActivity() {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(220.dp)
+                        .height(height)
                         .clip(RoundedCornerShape(12.dp))
                         .background(Color(0xFF0B1220))
                         .padding(12.dp),

@@ -5,16 +5,19 @@
 
 - **Miuix 原生 UI**：Jetpack Compose + [Miuix](https://github.com/compose-miuix-ui/miuix) 0.9.4（小米开源设计系统）
 - 排版参考 [LSPosed/LSPrivilege](https://github.com/LSPosed/LSPrivilege)：TopAppBar + 状态卡 + 信息卡 + `SwitchPreference`/`ArrowPreference` 设置卡 + 日志卡 + 底部主按钮
+- **底部 NavigationBar 双 Tab**：主页（状态卡 / 设备属性 / 运行日志 / 底部开启按钮）与设置（自动开启 / 保活 / 诊断 / 电池白名单 / 自启动）
 - 自动跟随深/浅色，HyperOS 风格自适应图标（含单色主题图标）
 - 核心逻辑保留轻量 Java 实现（服务 / 磁贴 / root 命令引擎）
 
-| 深色 | 浅色 |
+| 主页（深色） | 设置（深色） |
 | --- | --- |
-| ![深色](docs/screenshots/界面-深色.png) | ![浅色](docs/screenshots/界面-浅色.png) |
+| ![主页深色](docs/screenshots/主页-深色.png) | ![设置深色](docs/screenshots/设置-深色.png) |
 
-| 运行日志与主按钮 | 操作反馈 |
+| 主页（浅色） | 设置（浅色） |
 | --- | --- |
-| ![日志](docs/screenshots/界面-深色-日志.png) | ![Toast](docs/screenshots/Toast提示.png) |
+| ![主页浅色](docs/screenshots/主页-浅色.png) | ![设置浅色](docs/screenshots/设置-浅色.png) |
+
+![Toast](docs/screenshots/Toast提示.png)
 
 ![图标](docs/screenshots/应用图标.png)
 
@@ -30,6 +33,7 @@
 | 轻量化 / 后台保活 | 核心逻辑轻量 Java；前台服务 `specialUse` + 电池白名单；`START_STICKY` |
 | 检测插线自动开启 | 事件驱动（非轮询）：`USB_STATE` 广播 + 注册时 sticky 立即取当前状态 |
 | 被杀/失败后手动兜底 | 按钮、磁贴、诊断均可重新触发；失败 Toast + 日志 |
+| 底部 NavigationBar | Miuix `NavigationBar` 双 Tab：**主页**（状态/设备/日志/开启按钮，主按钮首屏可见）、**设置**（自动开启/保活/诊断/电池白名单/自启动） |
 | 底部日志框 | 200 条环形日志，级别着色，命令/错误/耗时完整展示 |
 | 失败可见 | Toast 提示 + 日志详情 + 「诊断信息」采集完整系统状态 |
 | 图标贴合 HyperOS | 蓝渐变 + 高光 + 白色 USB 符号 + 数据流线，含 monochrome 单色层 |
@@ -136,6 +140,8 @@ adb install -r build/outputs/apk/release/usbtether-release.apk
 
 ## 版本
 
+- **v1.2.0**：底部 `NavigationBar` 双 Tab 重构 —— 主页只保留状态卡 / 设备属性 / 日志 / 底部开启按钮
+  （主按钮不再需要滚动到底），设置项移入独立「设置」Tab。
 - **v1.1.0**：Miuix 原生 Compose UI 重构（TopAppBar / 状态卡 / 信息卡 / Preference 设置卡 / 日志卡 / 主按钮），
   构建切换为 Gradle + AGP 9.1 + compileSdk 37。
 - **v1.0.0**：首个版本，自绘 MIUIX 风格 View 界面。
