@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">USB 网络共享</string>
+    <string name="tile_label">USB 共享</string>
+    <string name="tile_label_on">USB 共享 · 已开</string>
+    <string name="notif_channel_name">USB 网络共享</string>
+    <string name="notif_channel_desc">显示 USB 网络共享的实时状态</string>
+    <string name="notif_title">USB 网络共享</string>
+    <string name="notif_starting">正在开启…</string>
+    <string name="notif_on">已开启 · 电脑可以上网</string>
+    <string name="notif_off">未开启 · 点击打开</string>
+    <string name="notif_failed">开启失败，点击查看原因</string>
+    <string name="notif_action_open">打开</string>
+
+    <string name="hero_title">USB 网络共享</string>
+    <string name="hero_sub">插上电脑即自动共享手机网络</string>
+    <string name="status_connected">已连接电脑</string>
+    <string name="status_disconnected">未连接电脑</string>
+    <string name="status_tether_on">共享已开启</string>
+    <string name="status_tether_off">共享未开启</string>
+    <string name="status_root_ready">Root 可用</string>
+    <string name="status_root_missing">Root 不可用</string>
+    <string name="btn_enable">开启 USB 网络共享</string>
+    <string name="btn_enabling">正在执行…</string>
+    <string name="btn_recheck">重新检测</string>
+    <string name="switch_auto_title">插线自动开启</string>
+    <string name="switch_auto_sub">检测到 USB 连接电脑时自动开启共享</string>
+    <string name="switch_keep_title">后台保活</string>
+    <string name="switch_keep_sub">前台服务常驻，及时响应插线事件</string>
+    <string name="section_quick">快捷设置</string>
+    <string name="btn_battery">电池白名单</string>
+    <string name="btn_autostart">自启动设置</string>
+    <string name="btn_diag">诊断</string>
+    <string name="section_log">运行日志</string>
+    <string name="btn_clear">清空</string>
+    <string name="log_empty">暂无日志，点击上方按钮开始。</string>
+    <string name="toast_fail">USB 共享开启失败，详见日志</string>
+    <string name="toast_ok">USB 网络共享已开启</string>
+    <string name="toast_already">USB 网络共享已经是开启状态</string>
+    <string name="toast_no_root">未能取得 Root 权限，请在 KernelSU 中允许本应用</string>
+    <string name="toast_not_usb">当前没有连接电脑，已尝试但可能无效</string>
+    <string name="toast_working">已开始执行…</string>
+    <string name="diag_title">诊断信息</string>
+    <string name="diag_body">正在收集…</string>
+    <string name="footer_hint">核心命令使用 Root 权限执行；MIUI 优化中请关闭本应用的电池限制。</string>
+    <string name="battery_hint">已加入电池优化白名单</string>
+</resources>

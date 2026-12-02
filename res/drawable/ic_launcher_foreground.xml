@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- USB 三叉戟：顶圆 -->
+    <path
+        android:pathData="M54,26.1 a4.4,4.4 0 1,0 0,8.8 a4.4,4.4 0 1,0 0,-8.8 z"
+        android:fillColor="#FFFFFFFF" />
+    <!-- 主杆 -->
+    <path
+        android:pathData="M51.8,34.9 h4.4 v29.3 h-4.4 z"
+        android:fillColor="#FFFFFFFF" />
+    <!-- 底部箭头 -->
+    <path
+        android:pathData="M54,72.8 L46.6,63.9 L61.4,63.9 z"
+        android:fillColor="#FFFFFFFF" />
+    <!-- 左分支 -->
+    <path
+        android:pathData="M51.8,52 L37,43.5 L37,35.6"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="4.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- 左端圆 -->
+    <path
+        android:pathData="M37,28 a3.8,3.8 0 1,0 0,7.6 a3.8,3.8 0 1,0 0,-7.6 z"
+        android:fillColor="#FFFFFFFF" />
+    <!-- 右分支 -->
+    <path
+        android:pathData="M56.2,60.4 L70.2,68.6 L70.2,73.2"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="4.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- 右端方块 -->
+    <path
+        android:pathData="M66.4,73.2 h7.6 v7.6 h-7.6 z"
+        android:fillColor="#FFFFFFFF" />
+    <!-- 下方数据流 -->
+    <path
+        android:pathData="M46.5,78.8 L61.5,78.8"
+        android:strokeColor="#E6FFFFFF"
+        android:strokeWidth="3.6"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M49.5,84.4 L58.5,84.4"
+        android:strokeColor="#B3FFFFFF"
+        android:strokeWidth="3.6"
+        android:strokeLineCap="round" />
+</vector>

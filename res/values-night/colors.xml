@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#FF000000</color>
+    <color name="card">#FF1B1B1E</color>
+    <color name="card_pressed">#FF26262A</color>
+    <color name="text_primary">#FFEDEDEF</color>
+    <color name="text_secondary">#FF8E8E96</color>
+    <color name="text_tertiary">#FF6C6C74</color>
+    <color name="accent">#FF4C93FF</color>
+    <color name="accent_end">#FF2F6BFF</color>
+    <color name="accent_soft">#224C93FF</color>
+    <color name="success">#FF32D583</color>
+    <color name="warning">#FFFFB020</color>
+    <color name="danger">#FFFF6B6B</color>
+    <color name="divider">#FF2A2A2E</color>
+    <color name="chip_bg">#FF26262B</color>
+    <color name="chip_text">#FFB8B8C0</color>
+    <color name="log_bg">#FF101013</color>
+    <color name="log_text">#FFD8E6D8</color>
+    <color name="log_time">#FF7E9A7E</color>
+    <color name="log_ok">#FF9BE28A</color>
+    <color name="log_err">#FFFF9A8A</color>
+    <color name="log_warn">#FFFFD479</color>
+    <color name="btn_text">#FFFFFFFF</color>
+    <color name="secondary_btn_bg">#FF2A2A2F</color>
+    <color name="secondary_btn_text">#FFE6E6EA</color>
+    <color name="status_dot_off">#FF5E5E66</color>
+</resources>

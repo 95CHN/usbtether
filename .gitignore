@@ -1,0 +1,12 @@
+# 构建中间产物
+/build/
+*.idsig
+
+# 签名密钥（含私钥，不入库）
+/sign/
+
+# 日志与临时文件
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
